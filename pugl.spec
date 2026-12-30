@@ -1,5 +1,5 @@
-%define commit b6f4c6b500d3c416b0406f1f9e0bf5c7d873a1b3
-%define gitdate	20251215
+%define commit a008cb5a53f9d89af02f8899ad76cb9d4635869d
+%define gitdate	20261130
 
 %define	api 0
 %define	major 0
@@ -8,7 +8,7 @@
 
 Summary:	PlUgin Graphics Library
 Name:	pugl
-Version:	0.5.7
+Version:	0.7.1
 Release:	0.%{gitdate}.1
 License:	ISC
 Group:	System/Libraries
@@ -16,14 +16,15 @@ Url:		https://gitlab.com/lv2/pugl/
 # No official releases: use a recent HEAD
 #Source0:	https://github.com/lv2/pugl/archive/%%{commit}.tar.gz?/%%{name}-%%{commit}.tar.gz
 Source0:	%{name}-%{gitdate}.tar.xz
-BuildRequires:doxygen
+BuildRequires:	doxygen
 BuildRequires:	glslang
-BuildRequires:	meson
+BuildRequires:	meson >= 0.5.4
 BuildRequires:	ninja
 BuildRequires:	python-sphinx
 BuildRequires:	python-sphinx_lv2_theme
 BuildRequires:	python-sphinxygen
 BuildRequires:	pkgconfig(cairo)
+BuildRequires:	pkgconfig(gl)
 BuildRequires:	pkgconfig(libglvnd)
 BuildRequires:	pkgconfig(vulkan)
 BuildRequires:	pkgconfig(x11)
@@ -65,7 +66,7 @@ PlUgin Graphics development files.
 
 %files -n %{devname}
 %license COPYING LICENSES/*.txt
-%{_docdir}/pugl-0
+#{_docdir}/pugl-0
 %{_includedir}/%{name}*-%{api}
 %{_libdir}/lib%{name}*-%{api}.so
 %{_libdir}/pkgconfig/%{name}*-%{api}.pc
@@ -77,7 +78,7 @@ PlUgin Graphics development files.
 
 
 %build
-%meson
+%meson -Ddocs=disabled
 %meson_build
 
 
